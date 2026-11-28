@@ -1,0 +1,123 @@
+---
+layout: layouts/base.njk
+permalink: apropos.html
+pageId: apropos
+title: "À propos — MasterIA"
+description: "MasterIA rend l'intelligence artificielle accessible : une pédagogie claire, des cas concrets et un accompagnement dans la durée pour les particuliers et les entreprises."
+
+hero:
+  shape: ring
+  size: page
+  label: "À propos"
+  title: ["Rendre l'IA", "<em>accessible à tous.</em>"]
+  lead: "Comprendre, utiliser, transformer : sans jargon."
+  ctas:
+    - { href: "@primary", icon: arrow }
+    - { label: "Nos formations", href: "formations.html", style: ghost }
+  chips: ["Formation", "Conseil", "Accompagnement"]
+  next: mission
+
+values:
+  - { icon: clarity, title: "Clarté", text: "Pas de jargon inutile. Chaque notion est expliquée simplement, avec des exemples parlants." }
+  - { icon: concrete, title: "Concret", text: "On travaille sur vos vraies tâches, pour des résultats utilisables dès le lendemain." }
+  - { icon: trust, title: "Confiance", text: "Transparence sur les limites de l'IA et attention portée à la confidentialité de vos données." }
+  - { icon: proximity, title: "Proximité", text: "Un interlocuteur disponible, qui vous suit dans la durée et répond à vos questions." }
+
+approach:
+  - { num: "Former", title: "Transmettre les bons réflexes", text: "Des cours pratiques pour comprendre l'IA, choisir les bons outils et les utiliser avec méthode." }
+  - { num: "Conseiller", title: "Identifier les vrais gains", text: "Un regard extérieur sur votre organisation pour repérer où l'IA vous fera gagner du temps, et où elle n'est pas utile." }
+  - { num: "Accompagner", title: "Mettre en place, puis faire durer", text: "Déploiement des solutions, prise en main par vos équipes et suivi régulier pour ajuster." }
+
+ctaFinal:
+  eyebrow: "Faisons connaissance"
+  title: "Parlons de <em>vous.</em>"
+  lead: "Un premier échange offert et sans engagement, pour comprendre vos besoins et vous orienter."
+  secondary: { label: "Nos services", href: "services.html" }
+---
+{%- import "macros.njk" as ui -%}
+{% include "partials/hero.njk" %}
+
+<section class="manifesto" id="mission" aria-labelledby="mission-title">
+  <div class="container">
+    <h2 class="eyebrow" id="mission-title">Notre mission</h2>
+    <p class="manifesto__text" data-words>Nous croyons que l'intelligence artificielle ne doit pas rester réservée aux experts. Chez MasterIA, nous la traduisons en méthodes claires et en résultats concrets pour votre quotidien.</p>
+    <a class="link-arrow" href="formations.html">Voir nos formations {{ ui.icon("arrow") }}</a>
+  </div>
+</section>
+
+<section class="section section--raised" id="histoire" aria-labelledby="histoire-title">
+  <div class="container split">
+    <div data-reveal-group>
+      <p class="eyebrow">Notre histoire</p>
+      <h2 class="title-xl" id="histoire-title">Né d'un constat simple.</h2>
+      <p class="lead" style="margin-top: 28px">L'IA progresse chaque mois, mais beaucoup de personnes et d'entreprises se sentent <strong>dépassées</strong> : trop d'outils, trop de promesses, et peu de temps pour s'y retrouver.</p>
+      <p class="lead">MasterIA est né pour combler cet écart. Nous expliquons, nous montrons, puis nous mettons en place, <strong>à votre rythme</strong> et avec vos propres cas concrets.</p>
+    </div>
+    <figure class="quote" data-reveal>
+      <blockquote><p>« Comprendre avant d'utiliser. Utiliser avant de transformer. »</p></blockquote>
+      <figcaption>La philosophie MasterIA</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section section--tight-top" id="valeurs" aria-labelledby="valeurs-title">
+  <div class="container">
+    <div class="panel">
+      {{ ui.sectionHead("Nos valeurs", "Quatre principes.<br><span class='muted'>Dans chaque cours, chaque projet.</span>", "", "", "valeurs-title") }}
+      <div class="tiles tiles--4" data-reveal-group>
+        {%- for t in values %}
+        {{ ui.tile(t) }}
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ ui.steps("Notre approche", "Trois métiers.<br><span class='muted'>Un seul objectif.</span>", approach, "approche") }}
+
+{%- if site.trainers.length %}
+<section class="section" id="equipe" aria-labelledby="equipe-title">
+  <div class="container">
+    {{ ui.sectionHead("L'équipe", "Les personnes<br><span class='muted'>derrière MasterIA.</span>", "", "", "equipe-title") }}
+    <div class="tiles" data-reveal-group>
+      {%- for p in site.trainers %}
+      <article class="tile card">
+        <p class="tile__tag">{{ p.role }}</p>
+        <h3 class="tile__title">{{ p.name }}</h3>
+        <p class="tile__text">{{ p.bio }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section paper theme-paper" data-sheet aria-labelledby="distingue-title">
+  <div class="container">
+    {{ ui.sectionHead("Ce qui nous distingue", "La pédagogie d'abord.<br>La technologie ensuite.", "", "", "distingue-title") }}
+    <div class="audience__grid">
+      <article class="pcard" data-reveal>
+        <p class="pcard__label">Pédagogie</p>
+        <h3 class="pcard__title">On part de votre niveau, pas de l'outil.</h3>
+        <ul class="pcard__list">
+          <li>{{ ui.icon("check") }}<span>Aucun prérequis technique</span></li>
+          <li>{{ ui.icon("check") }}<span>Exercices sur vos propres documents</span></li>
+          <li>{{ ui.icon("check") }}<span>Supports clairs à conserver</span></li>
+        </ul>
+        <a class="link-arrow" href="formations.html">Découvrir les formations {{ ui.icon("arrow") }}</a>
+      </article>
+      <article class="pcard theme-ink" data-reveal>
+        <p class="pcard__label">Sur mesure</p>
+        <h3 class="pcard__title">Des solutions adaptées à votre réalité.</h3>
+        <ul class="pcard__list">
+          <li>{{ ui.icon("check") }}<span>Analyse de votre fonctionnement actuel</span></li>
+          <li>{{ ui.icon("check") }}<span>Outils choisis selon vos besoins et votre budget</span></li>
+          <li>{{ ui.icon("check") }}<span>Accompagnement jusqu'à l'autonomie</span></li>
+        </ul>
+        <a class="link-arrow" href="services.html">Découvrir les services {{ ui.icon("arrow") }}</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% include "partials/cta-final.njk" %}

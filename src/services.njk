@@ -1,0 +1,128 @@
+---
+layout: layouts/base.njk
+permalink: services.html
+pageId: services
+title: "Services IA pour les entreprises — MasterIA"
+description: "Automatisation, documents, relation client, pilotage, agents sur mesure : MasterIA met en place des solutions d'IA simples et fiables pour alléger la gestion de votre entreprise."
+
+hero:
+  shape: wave
+  size: page
+  label: "Services aux entreprises"
+  title: ["Votre gestion,", "<em>augmentée par l'IA.</em>"]
+  lead: "Moins de tâches répétitives. Plus de temps pour votre métier."
+  ctas:
+    - { label: "Demander un diagnostic", href: "contact.html?besoin=entreprise#formulaire", icon: arrow }
+    - { label: "Voir les services", href: "#services", style: ghost }
+  chips: ["Diagnostic", "Mise en place", "Suivi dans la durée"]
+  next: promesse
+
+chat:
+  - q: "Bonjour, êtes-vous ouverts samedi ?"
+    a: "Bonjour ! Oui, nous sommes ouverts samedi de 9 h à 12 h. Souhaitez-vous que je vous réserve un créneau ?"
+  - q: "Où en est ma commande ?"
+    a: "Votre commande n° 4821 a été expédiée hier, livraison prévue jeudi. Voulez-vous le lien de suivi ?"
+  - q: "Je voudrais un devis pour trois postes."
+    a: "Avec plaisir. Pour préparer votre devis, pouvez-vous préciser le type de postes et la date souhaitée ?"
+
+method:
+  - { num: "Étape 1", title: "Diagnostic", text: "Nous échangeons sur votre activité, vos outils et vos irritants pour repérer là où l'IA vous fera vraiment gagner du temps." }
+  - { num: "Étape 2", title: "Plan d'action", text: "Vous recevez des recommandations claires et priorisées, adaptées à votre budget." }
+  - { num: "Étape 3", title: "Mise en place", text: "Nous déployons les solutions, les testons avec vous et formons vos équipes à leur utilisation." }
+  - { num: "Étape 4", title: "Suivi", text: "Nous restons disponibles pour ajuster, améliorer et faire évoluer vos outils avec votre entreprise." }
+
+examples:
+  - { label: "Artisans", title: "Des devis en quelques minutes.", before: "Les devis se rédigent le soir, après les chantiers.", after: "Un devis prérempli à partir de quelques notes, à vérifier puis envoyer." }
+  - { label: "Commerces", title: "Des clients toujours renseignés.", before: "Les mêmes questions reviennent par message toute la journée.", after: "Un assistant répond aux questions courantes et transmet le reste." }
+  - { label: "Cabinets & professions libérales", title: "Des documents mieux maîtrisés.", before: "Des heures passées à relire et résumer des dossiers.", after: "Des synthèses claires pour se concentrer sur l'analyse et le conseil." }
+  - { label: "PME", title: "Une activité pilotée en temps réel.", before: "Des chiffres éparpillés dans plusieurs tableurs.", after: "Un tableau de bord unique, mis à jour automatiquement." }
+
+faq:
+  - { q: "Mon entreprise est petite : est-ce utile&nbsp;?", a: "Oui, c'est souvent là que les gains sont les plus visibles : chaque heure économisée sur l'administratif compte. Nous adaptons les solutions à votre taille." }
+  - { q: "Faut-il changer nos logiciels actuels&nbsp;?", a: "Rarement. Nous partons de vos outils existants et privilégions des solutions qui s'y connectent." }
+  - { q: "Qu'en est-il de la confidentialité des données&nbsp;?", a: "C'est un critère central dans le choix des outils. Nous vous expliquons où vont vos données et définissons ensemble des règles d'usage claires." }
+  - { q: "Combien coûte un accompagnement&nbsp;?", a: "Chaque projet est différent. Après un premier échange, nous vous transmettons une proposition détaillée adaptée à vos besoins." }
+
+ctaFinal:
+  eyebrow: "Passons à l'action"
+  title: "Parlons de votre <em>activité.</em>"
+  lead: "Un premier échange offert et sans engagement, pour repérer où l'IA vous fera gagner du temps."
+  primaryLabel: "Demander un diagnostic"
+  primaryHref: "contact.html?besoin=entreprise#formulaire"
+  secondary: { label: "Voir les formations", href: "formations.html" }
+---
+{%- import "macros.njk" as ui -%}
+{% include "partials/hero.njk" %}
+
+<section class="manifesto" id="promesse" aria-labelledby="promesse-title">
+  <div class="container">
+    <h2 class="eyebrow" id="promesse-title">Notre promesse</h2>
+    <p class="manifesto__text" data-words>Nous analysons votre fonctionnement, nous repérons les tâches qui vous coûtent du temps, puis nous mettons en place des solutions d'IA simples, fiables et adaptées à votre activité.</p>
+  </div>
+</section>
+
+<section class="section section--tight-top" aria-labelledby="pratique-title">
+  <div class="container">
+    {{ ui.sectionHead("En pratique", "Des assistants qui<br><span class='muted'>travaillent pour vous.</span>", "", "", "pratique-title") }}
+    <div class="pillars__grid">
+      <article class="frame card" data-reveal>
+        <div class="frame__visual"><div data-depth>{{ ui.chatDemo(chat, "Assistant client") }}</div></div>
+        <div class="frame__copy">
+          <p class="frame__label">Relation client</p>
+          <h3 class="frame__title">Répondre à vos clients, même quand vous êtes occupé.</h3>
+          <a class="link-arrow" href="contact.html?besoin=entreprise#formulaire">En parler {{ ui.icon("arrow") }}</a>
+        </div>
+      </article>
+      <article class="frame card" data-reveal>
+        <div class="frame__visual"><div data-depth>{{ ui.flowDemo("Demande client", ["Réponse envoyée", "Devis préparé", "Agenda à jour"]) }}</div></div>
+        <div class="frame__copy">
+          <p class="frame__label">Automatisation</p>
+          <h3 class="frame__title">Vos tâches administratives, exécutées en arrière-plan.</h3>
+          <a class="link-arrow" href="#services">Voir tous les services {{ ui.icon("arrow") }}</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight-top" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="panel">
+      {{ ui.sectionHead("Nos services", "Six leviers pour<br><span class='muted'>simplifier votre gestion.</span>", "", "", "services-title") }}
+      <div class="tiles" data-reveal-group>
+        {%- for t in services %}
+        {{ ui.tile(t) }}
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ ui.steps("Notre méthode", "Simple.<br>Concrète.<br><span class='muted'>Mesurable.</span>", method, "methode") }}
+
+<section class="section paper theme-paper" id="exemples" data-sheet aria-labelledby="exemples-title">
+  <div class="container">
+    {{ ui.sectionHead("Exemples d'utilisation", "Quel que soit<br>votre secteur.", "Ce qui change concrètement, avant et après la mise en place.", "", "exemples-title") }}
+    <div class="examples__grid">
+      {%- for ex in examples %}
+      <article class="example" data-reveal>
+        <p class="example__label">{{ ex.label }}</p>
+        <h3 class="example__title">{{ ex.title }}</h3>
+        <dl class="example__rows">
+          <div class="example__row example__row--before"><dt>Avant</dt><dd>{{ ex.before }}</dd></div>
+          <div class="example__row example__row--after"><dt>Avec l'IA</dt><dd>{{ ex.after }}</dd></div>
+        </dl>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="container faq__grid">
+    {{ ui.sectionHead("Questions fréquentes", "Avant de vous lancer.", "", "", "faq-title") }}
+    {{ ui.faq(faq, "faq-services") }}
+  </div>
+</section>
+
+{% include "partials/cta-final.njk" %}

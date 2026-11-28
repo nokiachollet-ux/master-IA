@@ -1,0 +1,36 @@
+{%- import "macros.njk" as ui -%}
+<section class="cta-final" aria-labelledby="cta-final-title">
+  <div class="cta-final__stage" aria-hidden="true">
+    <canvas class="cta-final__canvas" data-particles="{{ ctaFinal.shape or 'ring' }}" data-particles-mode="ambient"></canvas>
+  </div>
+  <div class="container cta-final__inner">
+    <p class="eyebrow eyebrow--center">{{ ctaFinal.eyebrow }}</p>
+    <h2 class="cta-final__title" id="cta-final-title" data-fill>{{ ctaFinal.title | safe }}</h2>
+    <p class="lead">{{ ctaFinal.lead }}</p>
+    <div class="cta-final__actions">
+      <a class="btn btn--primary btn--lg btn--magnetic" href="{{ (ctaFinal.primaryHref or cta.primary.href) | u }}">
+        {{- ctaFinal.primaryLabel or cta.primary.label }} {{ ui.icon("arrow", "btn__arrow") -}}
+      </a>
+      {%- if ctaFinal.secondary %}
+      {%- set secHref = ("mailto:" + site.contact.email) if ctaFinal.secondary.href == "@email" else ctaFinal.secondary.href %}
+      <a class="btn btn--ghost btn--lg btn--magnetic" href="{{ secHref | u }}">{{ ctaFinal.secondary.label }}</a>
+      {%- endif %}
+    </div>
+    {%- if ctaFinal.contact %}
+    <ul class="contact-strip" data-reveal-group>
+      <li>
+        <span class="contact-strip__label">{{ ui.icon("mail") }}Email</span>
+        <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>
+      </li>
+      <li>
+        <span class="contact-strip__label">{{ ui.icon("phone") }}Téléphone</span>
+        <a href="tel:{{ site.contact.phoneHref }}">{{ site.contact.phone }}</a>
+      </li>
+      <li>
+        <span class="contact-strip__label">{{ ui.icon("pin") }}Adresse</span>
+        <span>{{ site.contact.address }}</span>
+      </li>
+    </ul>
+    {%- endif %}
+  </div>
+</section>
