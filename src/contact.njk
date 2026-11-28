@@ -1,0 +1,146 @@
+---
+layout: layouts/base.njk
+permalink: contact.html
+pageId: contact
+title: "Contact — MasterIA"
+description: "Contactez MasterIA pour une formation à l'intelligence artificielle ou un accompagnement de votre entreprise. Premier échange offert et sans engagement."
+
+hero:
+  shape: sphere
+  size: compact
+  label: "Contact"
+  title: ["Parlons de", "<em>votre projet.</em>"]
+  lead: "Formation ou accompagnement : le premier échange est offert et sans engagement."
+
+profiles:
+  - { key: "particulier", label: "Particulier" }
+  - { key: "independant", label: "Indépendant" }
+  - { key: "entreprise", label: "Entreprise" }
+  - { key: "association", label: "Association ou collectivité" }
+
+needs:
+  - { key: "formation", label: "Me former à l'IA" }
+  - { key: "equipe", label: "Former mon équipe" }
+  - { key: "entreprise", label: "Accompagner mon entreprise" }
+  - { key: "autre", label: "Autre demande" }
+
+faq:
+  - { q: "Le premier échange est-il payant&nbsp;?", a: "Non. Le premier échange sert à comprendre votre besoin et à vous orienter vers la formule la plus adaptée, sans engagement." }
+  - { q: "Intervenez-vous à distance&nbsp;?", a: "Oui. Les formations et l'accompagnement peuvent se faire en visio, en présentiel, ou en combinant les deux." }
+  - { q: "Que dois-je préparer avant le rendez-vous&nbsp;?", a: "Rien d'obligatoire. Si vous le souhaitez, notez quelques tâches qui vous prennent du temps ou les questions que vous vous posez sur l'IA." }
+---
+{%- import "macros.njk" as ui -%}
+{% include "partials/hero.njk" %}
+
+<section class="section section--tight-top" id="formulaire" aria-labelledby="form-title">
+  <div class="container contact">
+    <div class="contact__aside" data-reveal-group>
+      <div class="info card">
+        <p class="info__label">{{ ui.icon("mail") }}Email</p>
+        <p class="info__value">
+          <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>
+          <button type="button" class="copy-btn" data-copy="{{ site.contact.email }}">{{ ui.icon("copy") }}<span data-copy-label>Copier</span></button>
+        </p>
+      </div>
+      <div class="info card">
+        <p class="info__label">{{ ui.icon("phone") }}Téléphone</p>
+        <p class="info__value"><a href="tel:{{ site.contact.phoneHref }}">{{ site.contact.phone }}</a></p>
+      </div>
+      <div class="info card">
+        <p class="info__label">{{ ui.icon("pin") }}Adresse</p>
+        <p class="info__value">{{ site.contact.address }}</p>
+        <p class="info__meta">{{ site.contact.modalities }}</p>
+      </div>
+      {%- if site.booking.url %}
+      <a class="btn btn--ghost btn--lg btn--block" href="{{ site.booking.url }}">{{ site.booking.label }} {{ ui.icon("arrow", "btn__arrow") }}</a>
+      {%- endif %}
+    </div>
+
+    <div class="form-panel" data-reveal>
+      <h2 class="form-panel__title" id="form-title">Écrivez-nous.</h2>
+      <p class="form-panel__intro">Quelques lignes suffisent : nous revenons vers vous pour fixer un premier échange.</p>
+
+      <form class="form" id="contact-form" novalidate
+        {%- if site.form.endpoint %} action="{{ site.form.endpoint }}" method="post"
+        {%- else %} action="mailto:{{ site.contact.email }}" method="post" enctype="text/plain"{% endif %}
+        data-endpoint="{{ site.form.endpoint }}" data-email="{{ site.contact.email }}">
+
+        <div class="form-errors" role="alert" tabindex="-1" hidden>
+          <p>Il manque quelques informations :</p>
+          <ul></ul>
+        </div>
+
+        <div class="form__row form__row--2">
+          <div class="field" data-field="Nom et prénom">
+            <label for="f-nom">Nom et prénom</label>
+            <input class="input" id="f-nom" name="nom" type="text" autocomplete="name" required aria-describedby="f-nom-err">
+            <p class="field__error" id="f-nom-err" hidden>Indiquez votre nom.</p>
+          </div>
+          <div class="field" data-field="Email">
+            <label for="f-email">Email</label>
+            <input class="input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err" placeholder="vous@exemple.fr">
+            <p class="field__error" id="f-email-err" hidden>Indiquez une adresse email valide, par exemple vous@exemple.fr.</p>
+          </div>
+        </div>
+
+        <div class="field" data-field="Téléphone">
+          <label for="f-tel">Téléphone <span class="field__hint">(facultatif)</span></label>
+          <input class="input" id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel">
+        </div>
+
+        <fieldset class="choice" data-field="Vous êtes" aria-describedby="f-profil-err">
+          <legend>Vous êtes</legend>
+          <div class="choice__options">
+            {%- for p in profiles %}
+            <label class="chip-radio"><input type="radio" name="profil" id="f-profil-{{ p.key }}" value="{{ p.label }}" data-key="{{ p.key }}"{% if loop.first %} required{% endif %}><span>{{ p.label }}</span></label>
+            {%- endfor %}
+          </div>
+          <p class="field__error" id="f-profil-err" hidden>Choisissez l'option qui vous correspond.</p>
+        </fieldset>
+
+        <fieldset class="choice" data-field="Votre besoin" aria-describedby="f-besoin-err">
+          <legend>Votre besoin</legend>
+          <div class="choice__options">
+            {%- for n in needs %}
+            <label class="chip-radio"><input type="radio" name="besoin" id="f-besoin-{{ n.key }}" value="{{ n.label }}" data-key="{{ n.key }}"{% if loop.first %} required{% endif %}><span>{{ n.label }}</span></label>
+            {%- endfor %}
+          </div>
+          <p class="field__error" id="f-besoin-err" hidden>Choisissez le sujet de votre demande.</p>
+        </fieldset>
+
+        <div class="field" data-field="Message">
+          <label for="f-message">Message</label>
+          <textarea class="input" id="f-message" name="message" required aria-describedby="f-message-hint f-message-err"></textarea>
+          <p class="field__hint" id="f-message-hint">Votre besoin, votre niveau ou votre activité, en quelques mots.</p>
+          <p class="field__error" id="f-message-err" hidden>Écrivez quelques mots sur votre demande.</p>
+        </div>
+
+        <div class="form__hp" aria-hidden="true">
+          <label for="f-gotcha">Ne pas remplir ce champ</label>
+          <input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p class="form__legal">Vos informations servent uniquement à répondre à votre demande. <a href="mentions-legales.html#donnees">Données personnelles</a></p>
+
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary btn--lg">Envoyer ma demande {{ ui.icon("arrow", "btn__arrow") }}</button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <div class="form-success" tabindex="-1" hidden>
+        <span class="form-success__icon">{{ ui.icon("check") }}</span>
+        <h3>Message envoyé.</h3>
+        <p>Merci ! Nous avons bien reçu votre demande et revenons vers vous pour fixer un premier échange.</p>
+        <a class="link-arrow" href="formations.html">En attendant, découvrir les formations {{ ui.icon("arrow") }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--raised" id="faq" aria-labelledby="faq-title">
+  <div class="container faq__grid">
+    {{ ui.sectionHead("Questions fréquentes", "Avant de nous écrire.", "", "", "faq-title") }}
+    {{ ui.faq(faq, "faq-contact") }}
+  </div>
+</section>

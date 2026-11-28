@@ -1,0 +1,68 @@
+{
+  "name": "MasterIA",
+  "url": "https://nokiachollet-ux.github.io/master-IA",
+  "lang": "fr",
+  "locale": "fr_FR",
+  "description": "MasterIA forme aux outils d'intelligence artificielle et aide les entreprises à simplifier leur gestion grâce à l'IA.",
+  "ogImage": "assets/img/og-image.jpg",
+  "contact": {
+    "email": "contact@masteria.fr",
+    "phone": "01 99 00 42 17",
+    "phoneHref": "+33199004217",
+    "address": "18 rue de la Charité, 69002 Lyon",
+    "addressParts": {
+      "street": "18 rue de la Charité",
+      "postalCode": "69002",
+      "city": "Lyon",
+      "country": "FR"
+    },
+    "modalities": "Formations en présentiel ou à distance"
+  },
+  "booking": {
+    "url": "",
+    "label": "Réserver un appel"
+  },
+  "form": {
+    "endpoint": "",
+    "provider": "",
+    "providerLocation": ""
+  },
+  "legal": {
+    "companyName": "MasterIA",
+    "legalForm": "",
+    "capital": "",
+    "registration": "",
+    "vatNumber": "",
+    "publicationDirector": "",
+    "trainingDeclaration": ""
+  },
+  "host": {
+    "name": "GitHub, Inc. (service GitHub Pages)",
+    "address": "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis",
+    "phone": "+1 877 448 4820",
+    "url": "https://github.com"
+  },
+  "privacy": {
+    "retention": "3 ans à compter du dernier échange"
+  },
+  "trainers": [],
+  "testimonials": [],
+  "nav": [
+    {
+      "label": "Formations",
+      "href": "formations.html"
+    },
+    {
+      "label": "Services",
+      "href": "services.html"
+    },
+    {
+      "label": "À propos",
+      "href": "apropos.html"
+    },
+    {
+      "label": "Contact",
+      "href": "contact.html"
+    }
+  ]
+}

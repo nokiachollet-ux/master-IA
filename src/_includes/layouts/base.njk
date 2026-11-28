@@ -1,0 +1,64 @@
+{%- set canonical = (permalink | abs(site.url)) if permalink != "index.html" else (site.url + "/") -%}
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  {%- if noindex %}
+  <meta name="robots" content="noindex">
+  {%- else %}
+  <link rel="canonical" href="{{ canonical }}">
+  {%- endif %}
+  <meta name="theme-color" content="#050608">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:locale" content="{{ site.locale }}">
+  <meta property="og:title" content="{{ ogTitle or title }}">
+  <meta property="og:description" content="{{ description }}">
+  {%- if not noindex %}
+  <meta property="og:url" content="{{ canonical }}">
+  {%- endif %}
+  <meta property="og:image" content="{{ site.ogImage | abs(site.url) }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ site.name }} — L'intelligence artificielle, maîtrisée.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="{{ 'assets/img/favicon.svg' | u }}" type="image/svg+xml">
+  <link rel="icon" href="{{ 'assets/img/favicon-96.png' | u }}" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="{{ 'assets/img/apple-touch-icon.png' | u }}">
+
+  <link rel="preload" href="{{ 'assets/fonts/inter-latin-wght-normal.woff2' | u }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ 'assets/css/main.css' | u }}">
+
+  <script>
+    /* Avant le premier rendu : JS disponible, et animations autorisées ou non */
+    document.documentElement.classList.add('js');
+    if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      document.documentElement.classList.add('has-motion');
+    }
+  </script>
+  <script src="{{ 'assets/js/vendor/gsap.min.js' | u }}" defer></script>
+  <script src="{{ 'assets/js/vendor/ScrollTrigger.min.js' | u }}" defer></script>
+  <script src="{{ 'assets/js/main.js' | u }}" defer></script>
+
+  {%- for key in schemas %}
+  <script type="application/ld+json">{{ schema[key] | json | safe }}</script>
+  {%- endfor %}
+</head>
+<body class="page-{{ pageId }}">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  {% include "partials/header.njk" %}
+
+  <main id="contenu" tabindex="-1">
+    {{ content | safe }}
+  </main>
+
+  {% include "partials/footer.njk" %}
+</body>
+</html>
