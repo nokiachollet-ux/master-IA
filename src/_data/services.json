@@ -1,8 +1,0 @@
-[
-  { "icon": "automation", "title": "Automatisation", "text": "Saisies, relances, classements, transferts de données : vos tâches répétitives s'exécutent seules." },
-  { "icon": "documents", "title": "Documents", "text": "Devis, factures, comptes rendus et contrats générés, résumés ou analysés en un instant." },
-  { "icon": "chat", "title": "Relation client", "text": "Un assistant qui répond aux questions courantes avec votre ton, à toute heure." },
-  { "icon": "chart", "title": "Pilotage", "text": "Des tableaux de bord lisibles pour suivre votre activité et décider plus vite." },
-  { "icon": "agent", "title": "Agents sur mesure", "text": "Des assistants conçus pour votre métier, nourris de vos documents et connectés à vos outils." },
-  { "icon": "shield", "title": "Données protégées", "text": "Des solutions choisies pour respecter la confidentialité de vos informations et de celles de vos clients." }
-]
