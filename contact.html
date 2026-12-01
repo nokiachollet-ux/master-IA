@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact — MasterIA</title>
+  <meta name="description" content="Contactez MasterIA pour une formation à l'intelligence artificielle ou un accompagnement de votre entreprise.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Contact — MasterIA">
+  <meta property="og:description" content="Contactez MasterIA pour une formation à l'intelligence artificielle ou un accompagnement de votre entreprise.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23000'/%3E%3Ccircle cx='12' cy='12' r='7' fill='none' stroke='%23f5f5f7' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='2.4' fill='%232997ff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- Navigation globale -->
+  <header class="gnav">
+    <div class="gnav__inner">
+      <a href="index.html" class="gnav__logo" aria-label="MasterIA, accueil">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>
+      </a>
+      <nav class="gnav__links" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="apropos.html">À propos</a>
+        <a href="formations.html">Formations</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+      <button class="gnav__burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile"><span></span><span></span></button>
+    </div>
+    <nav class="gnav__mobile" id="menu-mobile" aria-label="Menu mobile">
+        <a href="index.html">Accueil</a>
+        <a href="apropos.html">À propos</a>
+        <a href="formations.html">Formations</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Bandeau d'annonce -->
+  <div class="strip">
+    <p><span class="new">Nouveau</span> Sessions de formation IA pour les équipes, en présentiel ou à distance. <a href="formations.html" class="link">Découvrir le programme&nbsp;›</a></p>
+  </div>
+
+  <!-- Navigation locale -->
+  <div class="lnav-wrap">
+    <div class="lnav">
+      <a href="#top" class="lnav__name">Contact</a>
+      <div class="lnav__right">
+        <a href="#formulaire" class="lnav__link">Formulaire</a>
+        <a href="#faq" class="lnav__link">Questions</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <span id="contenu" tabindex="-1"></span>
+
+    <!-- HERO -->
+    <section class="hero hero--page hero--short" aria-label="Introduction">
+      <div class="hero__stage">
+        <canvas class="hero__canvas" data-shape="sphere" data-y="0.34" aria-hidden="true"></canvas>
+        <div class="hero__halo" aria-hidden="true"></div>
+      </div>
+      <div class="hero__content">
+        <p class="hero__label"><span class="mask"><span>Contact</span></span></p>
+        <h1 class="hero__title">
+          <span class="mask"><span>Parlons de</span></span>
+          <span class="mask"><span><em>votre projet.</em></span></span>
+        </h1>
+        <p class="hero__sub"><span class="mask"><span>Formation ou accompagnement : premier échange sans engagement.</span></span></p>
+      </div>
+    </section>
+
+    <!-- FORMULAIRE -->
+    <section class="contact-section" id="formulaire" aria-label="Formulaire de contact">
+      <div class="container contact-layout">
+        <dl class="contact-cards reveal-stagger">
+          <div class="info-card">
+            <dt>Email</dt>
+            <dd><a href="mailto:contact@masteria.fr" class="link">contact@masteria.fr</a></dd>
+          </div>
+          <div class="info-card">
+            <dt>Téléphone</dt>
+            <dd><a href="tel:+33199004217" class="link">01 99 00 42 17</a></dd>
+          </div>
+          <div class="info-card">
+            <dt>Adresse</dt>
+            <dd>18 rue de la Charité, 69002 Lyon</dd>
+            <dd>Formations en présentiel ou à distance</dd>
+          </div>
+        </dl>
+
+        <div class="form-panel reveal-up">
+          <h2>Écrivez-nous.</h2>
+          <p>Nous vous répondons dans les meilleurs délais.</p>
+          <form class="contact-form" data-to="contact@masteria.fr" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="nom">Nom et prénom</label>
+                <input id="nom" name="nom" type="text" autocomplete="name" required placeholder="Camille Martin">
+                <span class="field__error">Indiquez votre nom.</span>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="vous@exemple.fr">
+                <span class="field__error">Indiquez une adresse email valide.</span>
+              </div>
+              <div class="field">
+                <label for="telephone">Téléphone <span>(facultatif)</span></label>
+                <input id="telephone" name="telephone" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 00 00 00 00">
+              </div>
+              <div class="field">
+                <label for="profil">Vous êtes</label>
+                <select id="profil" name="profil" required>
+                  <option value="" selected disabled>Choisir…</option>
+                  <option>Particulier</option>
+                  <option>Indépendant</option>
+                  <option>Entreprise</option>
+                  <option>Association ou collectivité</option>
+                </select>
+                <span class="field__error">Choisissez une option.</span>
+              </div>
+              <div class="field field--full">
+                <label for="sujet">Votre demande concerne</label>
+                <select id="sujet" name="sujet" required>
+                  <option value="" selected disabled>Choisir…</option>
+                  <option>Une formation à l'IA</option>
+                  <option>La formation de mon équipe</option>
+                  <option>L'accompagnement de mon entreprise</option>
+                  <option>Autre demande</option>
+                </select>
+                <span class="field__error">Choisissez un sujet.</span>
+              </div>
+              <div class="field field--full">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required placeholder="Décrivez en quelques mots votre besoin, votre niveau ou votre activité."></textarea>
+                <span class="field__error">Écrivez votre message.</span>
+              </div>
+              <div class="field field--full">
+                <label class="consent" for="consent">
+                  <input id="consent" name="consent" type="checkbox" required>
+                  <span>J'accepte que mes informations soient utilisées pour répondre à ma demande. <a href="mentions-legales.html#confidentialite" class="link" style="font-size:14px">En savoir plus</a></span>
+                </label>
+                <span class="field__error">Merci de cocher cette case.</span>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="pill pill--blue pill--lg magnetic">Envoyer le message</button>
+              <p class="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq band-carbon" id="faq" aria-label="Questions fréquentes">
+      <div class="container faq__grid">
+        <header class="reveal">
+          <p class="eyebrow">Questions fréquentes</p>
+          <h2 class="h-panel">Avant de nous écrire.</h2>
+        </header>
+        <div class="faq__list reveal-stagger">
+          <div class="faq__item">
+            <button class="faq__q" aria-expanded="false">Le premier échange est-il payant&nbsp;?<span class="faq__icon" aria-hidden="true"></span></button>
+            <div class="faq__a"><p>Non. Le premier échange sert à comprendre votre besoin et à vous orienter vers la formule la plus adaptée, sans engagement.</p></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" aria-expanded="false">Intervenez-vous à distance&nbsp;?<span class="faq__icon" aria-hidden="true"></span></button>
+            <div class="faq__a"><p>Oui. Les formations et l'accompagnement peuvent se faire en visio, en présentiel, ou en combinant les deux.</p></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" aria-expanded="false">Que dois-je préparer avant le rendez-vous&nbsp;?<span class="faq__icon" aria-hidden="true"></span></button>
+            <div class="faq__a"><p>Rien d'obligatoire. Si vous le souhaitez, notez quelques tâches qui vous prennent du temps ou les questions que vous vous posez sur l'IA.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__cols">
+        <div>
+          <a href="index.html" class="footer__brand">MasterIA</a>
+          <p class="footer__about">Formations en intelligence artificielle et accompagnement des entreprises dans leur gestion.</p>
+        </div>
+        <div>
+          <h3>Découvrir</h3>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="apropos.html">À propos</a></li>
+            <li><a href="formations.html">Formations</a></li>
+            <li><a href="services.html">Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Formations</h3>
+          <ul>
+            <li><a href="formations.html#programme">Programme</a></li>
+            <li><a href="formations.html#formats">Formats</a></li>
+            <li><a href="formations.html#faq">Questions fréquentes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="mailto:contact@masteria.fr">contact@masteria.fr</a></li>
+            <li><a href="tel:+33199004217">01 99 00 42 17</a></li>
+            <li>18 rue de la Charité, 69002 Lyon</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span data-year>2026</span> MasterIA. Tous droits réservés.</p>
+        <a href="mentions-legales.html">Mentions légales &amp; confidentialité</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

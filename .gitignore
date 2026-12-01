@@ -1,7 +1,0 @@
-# Dépendances et site généré
-node_modules/
-_site/
-
-# Système
-.DS_Store
-Thumbs.db
